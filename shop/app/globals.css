@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* 👇 معرفی مسیر فایل‌ها به Tailwind v4 */
+@source "./**/*.{js,ts,jsx,tsx,mdx}";
+@source "../components/**/*.{js,ts,jsx,tsx,mdx}";
+
+
+
+
+/* تنظیمات عمومی */
+html,
+body {
+  @apply bg-white text-gray-900;
+}
+
+/* Hide scrollbar (cross-browser) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
