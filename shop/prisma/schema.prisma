@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
   engineType = "binary"
 }
 
@@ -42,70 +42,70 @@ enum RuleType {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  role         UserRole @default(CUSTOMER)
+  id   String   @id @default(cuid())
+  role UserRole @default(CUSTOMER)
 
-  firstName    String?
-  lastName     String?
-  phone        String   @unique
-  email        String?  @unique
+  firstName String?
+  lastName  String?
+  phone     String  @unique
+  email     String? @unique
+  cart      Cart?
 
-  // MVP auth (بعداً اگر رفتی سمت NextAuth/Clerk عوضش می‌کنیم)
   passwordHash String
 
-  isActive     Boolean  @default(true)
+  isActive Boolean @default(true)
 
-  addresses    Address[]
-  orders       Order[]
-  reviews      Review[]
-  wishlist     WishlistItem[]
-  walletTx     WalletTransaction[]
+  addresses Address[]
+  orders    Order[]
+  reviews   Review[]
+  wishlist  WishlistItem[]
+  walletTx  WalletTransaction[]
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([role])
   @@index([isActive])
 }
 
 model Address {
-  id          String   @id @default(cuid())
-  userId      String
+  id     String @id @default(cuid())
+  userId String
 
-  title       String?  // مثلا "خانه" / "محل کار"
-  receiver    String
-  phone       String
+  title    String? // مثلا "خانه" / "محل کار"
+  receiver String
+  phone    String
 
   province    String
   city        String
   addressLine String
   postalCode  String?
 
-  isDefault   Boolean  @default(false)
+  isDefault Boolean @default(false)
 
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  orders      Order[]
+  orders Order[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId])
 }
 
 model Category {
-  id        String   @id @default(cuid())
-  title     String
-  slug      String   @unique
+  id    String @id @default(cuid())
+  title String
+  slug  String @unique
 
-  parentId  String?
-  parent    Category? @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
-  children  Category[] @relation("CategoryTree")
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
 
-  products  Product[]
+  products Product[]
 
-  isActive  Boolean  @default(true)
-  sortOrder Int      @default(0)
+  isActive  Boolean @default(true)
+  sortOrder Int     @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -116,14 +116,14 @@ model Category {
 }
 
 model Brand {
-  id        String   @id @default(cuid())
-  title     String
-  slug      String   @unique
-  logoUrl   String?
+  id      String  @id @default(cuid())
+  title   String
+  slug    String  @unique
+  logoUrl String?
 
-  products  Product[]
+  products Product[]
 
-  isActive  Boolean  @default(true)
+  isActive Boolean @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -132,46 +132,47 @@ model Brand {
 }
 
 model Product {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  title       String
-  slug        String   @unique
+  title String
+  slug  String @unique
 
-  categoryId  String
-  brandId     String?
+  categoryId String
+  brandId    String?
 
   description String?
-  specs       Json     @default("{}") // جدول مشخصات
-  features    Json     @default("[]") // ویژگی‌ها (لیستی)
-  colors      Json     @default("[]") // رنگ‌بندی (در MVP ساده)
+  specs       Json    @default("{}") // جدول مشخصات
+  features    Json    @default("[]") // ویژگی‌ها (لیستی)
+  colors      Json    @default("[]") // رنگ‌بندی (در MVP ساده)
 
   // قیمت‌ها
-  price       BigInt   @default(0) // قیمت اصلی
-  salePrice   BigInt?          // قیمت با تخفیف (اگر null یعنی تخفیف نداره)
+  price     BigInt  @default(0) // قیمت اصلی
+  salePrice BigInt? // قیمت با تخفیف (اگر null یعنی تخفیف نداره)
 
   // گارانتی (MVP)
-  warranty    String?
+  warranty String?
 
   // امتیاز/نمایش (می‌تونه بعداً با aggregation ساخته بشه)
-  ratingAvg   Float    @default(0)
-  ratingCount Int      @default(0)
+  ratingAvg   Float @default(0)
+  ratingCount Int   @default(0)
 
-  isActive    Boolean  @default(true)
+  isActive Boolean @default(true)
 
   // اگر این محصول خروجی مونتاژ باشد:
-  assembledProductId String? @unique
+  assembledProductId String?           @unique
   assembledProduct   AssembledProduct? @relation(fields: [assembledProductId], references: [id], onDelete: SetNull)
 
-  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brand       Brand?   @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand    Brand?   @relation(fields: [brandId], references: [id], onDelete: SetNull)
 
-  images      ProductImage[]
-  reviews     Review[]
-  wishlist    WishlistItem[]
-  orderItems  OrderItem[]
+  images     ProductImage[]
+  reviews    Review[]
+  wishlist   WishlistItem[]
+  orderItems OrderItem[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  cartItems CartItem[]
 
   @@index([categoryId])
   @@index([brandId])
@@ -185,25 +186,25 @@ model ProductImage {
   alt       String?
   sortOrder Int     @default(0)
 
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
   @@index([sortOrder])
 }
 
 model Review {
-  id        String   @id @default(cuid())
+  id        String @id @default(cuid())
   productId String
   userId    String
 
-  rating    Int
-  title     String?
-  body      String?
+  rating Int
+  title  String?
+  body   String?
 
   isApproved Boolean @default(false)
 
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -214,12 +215,12 @@ model Review {
 }
 
 model WishlistItem {
-  id        String   @id @default(cuid())
+  id        String @id @default(cuid())
   userId    String
   productId String
 
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -229,26 +230,27 @@ model WishlistItem {
 }
 
 model Order {
-  id          String      @id @default(cuid())
-  userId      String
-  addressId   String?
+  id          String @id @default(cuid())
+  orderNumber String @unique
 
-  status      OrderStatus @default(PENDING_PAYMENT)
+  userId    String
+  addressId String?
+  status    OrderStatus @default(PENDING_PAYMENT)
 
   // قیمت‌ها
-  itemsTotal  BigInt      @default(0)
-  shippingFee BigInt      @default(0)
-  discountTotal BigInt    @default(0)
-  grandTotal  BigInt      @default(0)
+  itemsTotal    BigInt @default(0)
+  shippingFee   BigInt @default(0)
+  discountTotal BigInt @default(0)
+  grandTotal    BigInt @default(0)
 
-  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict)
-  address     Address?    @relation(fields: [addressId], references: [id], onDelete: SetNull)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  address Address? @relation(fields: [addressId], references: [id], onDelete: SetNull)
 
-  items       OrderItem[]
-  payments    Payment[]
+  items    OrderItem[]
+  payments Payment[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId])
   @@index([status])
@@ -256,52 +258,52 @@ model Order {
 }
 
 model OrderItem {
-  id        String  @id @default(cuid())
+  id        String @id @default(cuid())
   orderId   String
   productId String
 
-  qty       Int     @default(1)
+  qty Int @default(1)
 
   // snapshot قیمت زمان خرید
-  unitPrice BigInt  @default(0)
+  unitPrice     BigInt  @default(0)
   unitSalePrice BigInt?
 
   titleSnapshot String
   skuSnapshot   String?
 
-  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
 
   @@index([orderId])
   @@index([productId])
 }
 
 model Payment {
-  id          String        @id @default(cuid())
-  orderId     String
-  status      PaymentStatus @default(PENDING)
+  id      String        @id @default(cuid())
+  orderId String
+  status  PaymentStatus @default(PENDING)
 
-  provider    String?       // stripe / ...
-  providerRef String?       // paymentIntentId / ...
-  amount      BigInt        @default(0)
+  provider    String? // stripe / ...
+  providerRef String? // paymentIntentId / ...
+  amount      BigInt  @default(0)
 
-  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([orderId])
   @@index([status])
 }
 
 model WalletTransaction {
-  id        String   @id @default(cuid())
-  userId    String
-  amount    BigInt
-  reason    String
-  meta      Json     @default("{}")
+  id     String @id @default(cuid())
+  userId String
+  amount BigInt
+  reason String
+  meta   Json   @default("{}")
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -314,92 +316,92 @@ model WalletTransaction {
 //
 
 model Template {
-  id           String   @id @default(cuid())
-  title        String
-  slug         String   @unique
-  isActive     Boolean  @default(true)
+  id       String  @id @default(cuid())
+  title    String
+  slug     String  @unique
+  isActive Boolean @default(true)
 
   // e-commerce links (اختیاری)
   defaultCategoryId String?
   defaultBrandId    String?
 
-  basePrice     BigInt  @default(0)
-  rulesVersion  Int     @default(1)
+  basePrice    BigInt @default(0)
+  rulesVersion Int    @default(1)
 
-  steps         TemplateStep[]
-  rules         Rule[]
-  assembled     AssembledProduct[]
+  steps     TemplateStep[]
+  rules     Rule[]
+  assembled AssembledProduct[]
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([isActive])
 }
 
 model ComponentType {
-  id          String   @id @default(cuid())
-  code        String   @unique
+  id          String  @id @default(cuid())
+  code        String  @unique
   title       String
   description String?
-  isActive    Boolean  @default(true)
+  isActive    Boolean @default(true)
 
-  options     ComponentOption[]
-  steps       TemplateStep[]
+  options ComponentOption[]
+  steps   TemplateStep[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model ComponentOption {
-  id              String   @id @default(cuid())
+  id              String @id @default(cuid())
   componentTypeId String
 
-  title           String
-  slug            String?
-  imageUrl        String?
-  isActive        Boolean  @default(true)
+  title    String
+  slug     String?
+  imageUrl String?
+  isActive Boolean @default(true)
 
-  priceDelta      BigInt   @default(0)
+  priceDelta BigInt @default(0)
 
-  // برای سازگاری/قواعد/فیلترهای آینده
-  meta            Json     @default("{}")
+  meta Json @default("{}")
 
-  componentType   ComponentType @relation(fields: [componentTypeId], references: [id], onDelete: Restrict)
+  componentType ComponentType @relation(fields: [componentTypeId], references: [id], onDelete: Restrict)
 
-  stepOptions     TemplateStepOption[]
-  assembledParts  AssembledComponent[]
-  inventory       InventoryOption?
+  stepOptions    TemplateStepOption[]
+  assembledParts AssembledComponent[]
+  inventory      InventoryOption?
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
+  @@unique([componentTypeId, slug])
   @@index([componentTypeId])
   @@index([isActive])
 }
 
 model TemplateStep {
-  id              String   @id @default(cuid())
+  id              String @id @default(cuid())
   templateId      String
   componentTypeId String
 
   title         String
   key           String
   sortOrder     Int
-  isRequired    Boolean  @default(true)
+  isRequired    Boolean       @default(true)
   selectionMode SelectionMode @default(SINGLE)
-  isActive      Boolean  @default(true)
+  isActive      Boolean       @default(true)
 
   // مثلاً scope رنگ روی بدنه/دسته
-  scope         Json     @default("{}")
+  scope Json @default("{}")
 
   template      Template      @relation(fields: [templateId], references: [id], onDelete: Cascade)
   componentType ComponentType @relation(fields: [componentTypeId], references: [id], onDelete: Restrict)
 
-  options       TemplateStepOption[]
-  assembled     AssembledComponent[]
+  options   TemplateStepOption[]
+  assembled AssembledComponent[]
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([templateId, key])
   @@index([templateId, sortOrder])
@@ -413,8 +415,8 @@ model TemplateStepOption {
   componentOptionId String
   isActive          Boolean @default(true)
 
-  step              TemplateStep    @relation(fields: [templateStepId], references: [id], onDelete: Cascade)
-  option            ComponentOption @relation(fields: [componentOptionId], references: [id], onDelete: Cascade)
+  step   TemplateStep    @relation(fields: [templateStepId], references: [id], onDelete: Cascade)
+  option ComponentOption @relation(fields: [componentOptionId], references: [id], onDelete: Cascade)
 
   @@unique([templateStepId, componentOptionId])
   @@index([templateStepId])
@@ -429,52 +431,53 @@ model Rule {
   priority   Int      @default(100)
   isActive   Boolean  @default(true)
 
-  condition  Json
-  effect     Json
-  message    String?
+  condition Json
+  effect    Json
+  message   String?
 
-  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  template Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
 
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([templateId, type])
   @@index([isActive])
 }
 
 model AssembledProduct {
-  id             String   @id @default(cuid())
-  templateId     String
-  hash           String   @unique
+  id         String @id @default(cuid())
+  templateId String
+  hash       String @unique
 
   rulesVersion   Int
   titleGenerated String?
   sku            String?
 
-  priceFinal     BigInt
+  priceFinal BigInt
 
   // لینک به محصول فروشگاهی که برای خرید نمایش می‌دی
-  product        Product?
+  product Product?
 
-  template       Template @relation(fields: [templateId], references: [id], onDelete: Restrict)
-  components     AssembledComponent[]
+  template   Template             @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  components AssembledComponent[]
 
-  createdAt      DateTime @default(now())
+  createdAt DateTime   @default(now())
+  cartItems CartItem[]
 
   @@index([templateId])
   @@index([rulesVersion])
 }
 
 model AssembledComponent {
-  id                String  @id @default(cuid())
+  id                 String @id @default(cuid())
   assembledProductId String
-  templateStepId    String
-  componentOptionId String
-  qty               Int     @default(1)
+  templateStepId     String
+  componentOptionId  String
+  qty                Int    @default(1)
 
-  assembledProduct  AssembledProduct @relation(fields: [assembledProductId], references: [id], onDelete: Cascade)
-  templateStep      TemplateStep     @relation(fields: [templateStepId], references: [id], onDelete: Restrict)
-  componentOption   ComponentOption  @relation(fields: [componentOptionId], references: [id], onDelete: Restrict)
+  assembledProduct AssembledProduct @relation(fields: [assembledProductId], references: [id], onDelete: Cascade)
+  templateStep     TemplateStep     @relation(fields: [templateStepId], references: [id], onDelete: Restrict)
+  componentOption  ComponentOption  @relation(fields: [componentOptionId], references: [id], onDelete: Restrict)
 
   @@index([assembledProductId])
   @@index([templateStepId])
@@ -482,13 +485,47 @@ model AssembledComponent {
 }
 
 model InventoryOption {
-  id               String  @id @default(cuid())
-  componentOptionId String @unique
-  stockQty         Int     @default(0)
-  reservedQty      Int     @default(0)
-  updatedAt        DateTime @updatedAt
+  id                String   @id @default(cuid())
+  componentOptionId String   @unique
+  stockQty          Int      @default(0)
+  reservedQty       Int      @default(0)
+  updatedAt         DateTime @updatedAt
 
-  componentOption  ComponentOption @relation(fields: [componentOptionId], references: [id], onDelete: Cascade)
+  componentOption ComponentOption @relation(fields: [componentOptionId], references: [id], onDelete: Cascade)
 
   @@index([stockQty])
+}
+
+model Cart {
+  id     String @id @default(cuid())
+  userId String @unique
+
+  items CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CartItem {
+  id     String @id @default(cuid())
+  cartId String
+
+  productId String
+  qty       Int    @default(1)
+
+  assembledProductId String?
+
+  cart      Cart              @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product           @relation(fields: [productId], references: [id], onDelete: Restrict)
+  assembled AssembledProduct? @relation(fields: [assembledProductId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, productId])
+  @@unique([cartId, assembledProductId])
+  @@index([cartId])
+  @@index([productId])
 }

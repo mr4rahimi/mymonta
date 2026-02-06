@@ -92,53 +92,109 @@ async function main() {
   });
 
   // 7) Options (نمونه)
-  const body1 = await prisma.componentOption.create({
-    data: {
-      componentTypeId: bodyType.id,
-      title: "بدنه مدل A",
-      slug: "body-a",
-      imageUrl: "/parts/body-a.webp",
-      priceDelta: BigInt(0),
-      meta: { sku: "BODY-A" },
-      inventory: { create: { stockQty: 50 } },
-    },
-  });
+  const body1 = await prisma.componentOption.upsert({
+  where: { componentTypeId_slug: { componentTypeId: bodyType.id, slug: "body-a" } },
+  update: {
+    title: "بدنه مدل A",
+    imageUrl: "/parts/body-a.webp",
+    priceDelta: BigInt(0),
+    meta: { sku: "BODY-A" },
+    isActive: true,
+  },
+  create: {
+    componentTypeId: bodyType.id,
+    title: "بدنه مدل A",
+    slug: "body-a",
+    imageUrl: "/parts/body-a.webp",
+    priceDelta: BigInt(0),
+    meta: { sku: "BODY-A" },
+  },
+});
+  
+await prisma.inventoryOption.upsert({
+  where: { componentOptionId: body1.id },
+  update: { stockQty: 50, reservedQty: 0 },
+  create: { componentOptionId: body1.id, stockQty: 50, reservedQty: 0 },
+});
 
-  const handle1 = await prisma.componentOption.create({
-    data: {
-      componentTypeId: handleType.id,
-      title: "دسته مدل A",
-      slug: "handle-a",
-      imageUrl: "/parts/handle-a.webp",
-      priceDelta: BigInt(0),
-      meta: { sku: "HANDLE-A" },
-      inventory: { create: { stockQty: 70 } },
-    },
-  });
+  const handle1 = await prisma.componentOption.upsert({
+  where: { componentTypeId_slug: { componentTypeId: handleType.id, slug: "handle-a" } },
+  update: {
+    title: "دسته مدل A",
+    imageUrl: "/parts/handle-a.webp",
+    priceDelta: BigInt(0),
+    meta: { sku: "HANDLE-A" },
+    isActive: true,
+  },
+  create: {
+    componentTypeId: handleType.id,
+    title: "دسته مدل A",
+    slug: "handle-a",
+    imageUrl: "/parts/handle-a.webp",
+    priceDelta: BigInt(0),
+    meta: { sku: "HANDLE-A" },
+  },
+});
 
-  const colorChrome = await prisma.componentOption.create({
-    data: {
-      componentTypeId: colorType.id,
-      title: "کروم",
-      slug: "chrome",
-      imageUrl: "/parts/chrome.webp",
-      priceDelta: BigInt(0),
-      meta: { code: "CHROME" },
-      inventory: { create: { stockQty: 200 } },
-    },
-  });
+await prisma.inventoryOption.upsert({
+  where: { componentOptionId: handle1.id },
+  update: { stockQty: 50, reservedQty: 0 },
+  create: { componentOptionId: handle1.id, stockQty: 50, reservedQty: 0 },
+});
 
-  const colorGold = await prisma.componentOption.create({
-    data: {
-      componentTypeId: colorType.id,
-      title: "طلایی",
-      slug: "gold",
-      imageUrl: "/parts/gold.webp",
-      priceDelta: BigInt(450000),
-      meta: { code: "GOLD" },
-      inventory: { create: { stockQty: 40 } },
-    },
-  });
+  const colorChrome = await prisma.componentOption.upsert({
+  where: { componentTypeId_slug: { componentTypeId: colorType.id, slug: "chrome" } },
+  update: {
+    title: "کروم",
+    imageUrl: "/parts/chrome.webp",
+    priceDelta: BigInt(0),
+    meta: { code: "CHROME" },
+    isActive: true,
+  },
+  create: {
+    componentTypeId: colorType.id,
+    title: "کروم",
+    slug: "chrome",
+    imageUrl: "/parts/chrome.webp",
+    priceDelta: BigInt(0),
+    meta: { code: "CHROME" },
+  },
+});
+
+await prisma.inventoryOption.upsert({
+  where: { componentOptionId: colorChrome.id },
+  update: { stockQty: 50, reservedQty: 0 },
+  create: { componentOptionId: colorChrome.id, stockQty: 50, reservedQty: 0 },
+});
+
+
+
+ const colorGold = await prisma.componentOption.upsert({
+  where: { componentTypeId_slug: { componentTypeId: colorType.id, slug: "gold" } },
+  update: {
+    title: "طلایی",
+    imageUrl: "/parts/gold.webp",
+    priceDelta: BigInt(450000),
+    meta: { code: "GOLD" },
+    isActive: true,
+  },
+  create: {
+    componentTypeId: colorType.id,
+    title: "طلایی",
+    slug: "gold",
+    imageUrl: "/parts/gold.webp",
+    priceDelta: BigInt(450000),
+    meta: { code: "GOLD" },
+  },
+});
+
+await prisma.inventoryOption.upsert({
+  where: { componentOptionId: colorGold.id },
+  update: { stockQty: 50, reservedQty: 0 },
+  create: { componentOptionId: colorGold.id, stockQty: 50, reservedQty: 0 },
+});
+
+
 
   // 8) Steps
   const stepBody = await prisma.templateStep.upsert({
